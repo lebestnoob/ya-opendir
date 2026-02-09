@@ -1,7 +1,7 @@
 const getDownloads = async ({url, key}) => {
 	const APIRoot =
 		"https://cloud-api.yandex.net/v1/disk/public/resources/download";
-	const path = decodeURIComponent(url.url || "/");
+	const path = decodeURIComponent(url || "/");
 
 	const API = `${APIRoot}?public_key=${encodeURIComponent(key)}&path=${path}`;
 
