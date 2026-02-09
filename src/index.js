@@ -62,7 +62,7 @@ app.get("*", async (c) => {
 		const locale = new Intl.DateTimeFormat(language[0] || "en", {
 			dateStyle: "short",
 			timeStyle: "long",
-			timeZone: c.req.raw.cf.timezone ?? "UTC",
+			timeZone: c.req?.raw?.cf?.timezone ?? "UTC",
 		}).format(time);
 
 		const size = filesize(item?.size || "", { base: 2, standard: "jedec" });
